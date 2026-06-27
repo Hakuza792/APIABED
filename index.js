@@ -1,8 +1,9 @@
-const express = require('express');
-const cors = require('cors');
+const express = require('express')
+const cors = require('cors')
 
-const app = express();
-app.use(cors());
+const app = express()
+app.use(cors())
+app.use(express.json())
 
 app.get('/', (req, res) => {
 
@@ -10,8 +11,32 @@ app.get('/', (req, res) => {
     const b = req.query.b
     const op = req.query.op
 
-    if (op === "+") {
-        result = parseInt(a) + parseInt(b)
+    const NumA = parseInt(a)
+    const NumB = parseInt(b)
+
+    let result
+
+    if (isNaN(NumA) || isNaN(NumB)) {
+        result = "Please enter numbers only"
+    }
+
+    else if (NumA <= 0 || NumB <= 0) {
+        result = "Please put positive numbers"
+    }
+    else if (op === "+") {
+        result = NumA + NumB
+    }
+    else if (op === "-") {
+        result = NumA - NumB
+    }
+    else if (op === "*") {
+        result = NumA * NumB
+    }
+    else if (op === "/") {
+        result = NumA / NumB
+    }
+    else {
+        result = "Error"
     }
 
     res.json({
