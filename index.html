@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <label for="number1">number1</label>
+    <input type="text" id="number1">
+
+    <label for="number2">number2</label>
+    <input type="text" id="number2">
+
+    <label for="operator">only(+, -, *, /)</label>
+    <input type="text" id="operator1">
+
+    <button onclick="calculate()">Get result</button>
+    <h2 id="reeesuulltt">Result: </h2>
+    <script>
+        function calculate(){
+            const a = document.getElementById("number1").value;
+            const b = document.getElementById("number2").value;
+            const op = document.getElementById("operator1").value;
+        
+        fetch("http://localhost:4000/?a=1&b=2&op=-")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("reeesuulltt").innerText = "Result: " + data.result
+            })
+        }
+    </script>
+</body>
+</html>
